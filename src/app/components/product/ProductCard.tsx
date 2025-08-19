@@ -14,33 +14,27 @@ type Product = {
 
 const ProductCard = ({ product }: { product: Product }) => {
 	return (
-		<div className="max-w-sm rounded overflow-hidden shadow-md border p-4 bg-white">
-			<Image
-				src={product.image}
-				alt={product.name}
-				width={300}
-				height={200}
-				className="w-full h-48 object-cover rounded"
-			/>
-			<div className="mt-4">
-				<h2 className="text-xl font-semibold">{product.name}</h2>
-				<p className="text-sm text-gray-500">{product.category}</p>
-				<p className="text-gray-700 mt-1">${product.price.toFixed(2)}</p>
-				<p className="text-sm text-gray-600 mt-2">{product.description}</p>
-				<p
-					className={`mt-2 text-sm ${
-						product.inStock ? "text-green-600" : "text-red-500"
-					}`}
-				>
-					{product.inStock ? "In Stock" : "Out of Stock"}
-				</p>
-				<Link
-					href={`/products/${product.id}`}
-					className="inline-block mt-4 px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700 text-sm"
-				>
-					View Details
-				</Link>
-			</div>
+		<div className="col-4">
+			<Link href={`products/${product.id}`}>
+				<Image
+					alt={product.name}
+					src={product.image}
+					width={200}
+					height={200}
+				/>
+				<h4 className="fw-medium">{product.name}</h4>
+				<div className="rating">
+					<i className="fa-solid fa-star"></i>
+					<i className="fa-solid fa-star"></i>
+					<i className="fa-solid fa-star"></i>
+					<i className="fa-solid fa-star"></i>
+					<i className="fa-regular fa-star"></i>
+					<span className="total-reviews">{product.category}</span>
+				</div>
+				<div className="price">
+					<del>{product.price}</del> {product.price}
+				</div>
+			</Link>
 		</div>
 	)
 }

@@ -4,7 +4,6 @@ const page = async () => {
 	return (
 		<>
 			<ProductList />
-			<ProductList />
 		</>
 	)
 }
