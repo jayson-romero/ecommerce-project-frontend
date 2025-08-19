@@ -21,9 +21,13 @@ const ProductList = async () => {
 	const products = await getproducts()
 	return (
 		<>
-			{products.map((product: Product) => (
-				<ProductCard key={product.id} product={product} />
-			))}
+			<div className="small-container">
+				<div className="row">
+					{products.map((product: Product) => (
+						<ProductCard key={product.id} product={product} />
+					))}
+				</div>
+			</div>
 		</>
 	)
 }
